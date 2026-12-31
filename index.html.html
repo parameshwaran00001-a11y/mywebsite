@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 ✨</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; overflow: hidden;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: #fff; background: radial-gradient(circle at top, #25215b 0%, #10102d 48%, #070713 100%);
+    display: grid; place-items: center;
+  }
+  .stars, .fireworks { position: fixed; inset: 0; pointer-events: none; }
+  .stars { background-image:
+    radial-gradient(2px 2px at 15% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 15%, #fff, transparent),
+    radial-gradient(2px 2px at 82% 65%, #ffe7a3, transparent),
+    radial-gradient(1px 1px at 30% 78%, #fff, transparent),
+    radial-gradient(2px 2px at 55% 48%, #fff, transparent);
+    background-size: 230px 190px; opacity: .7; animation: twinkle 3s infinite alternate;
+  }
+  @keyframes twinkle { to { opacity: .25; } }
+  .card {
+    position: relative; z-index: 2; width: min(90vw, 470px); padding: 38px 25px;
+    text-align: center; border: 1px solid rgba(255,255,255,.22);
+    border-radius: 28px; background: rgba(255,255,255,.09);
+    box-shadow: 0 20px 70px rgba(0,0,0,.35); backdrop-filter: blur(12px);
+  }
+  .tiny { color: #d8d3ff; letter-spacing: 4px; font-size: 12px; }
+  h1 { margin: 18px 0 10px; font-size: clamp(32px, 9vw, 48px); line-height: 1.08; }
+  .note { color: #e7e4ff; line-height: 1.7; font-size: 16px; }
+  button {
+    margin-top: 22px; border: 0; border-radius: 999px; padding: 15px 25px;
+    color: #20133d; font-weight: 800; font-size: 15px; cursor: pointer;
+    background: linear-gradient(135deg, #ffe8a3, #ff9fcb);
+    box-shadow: 0 8px 25px rgba(255,159,203,.25);
+  }
+  button:active { transform: scale(.97); }
+  #surprise { display: none; }
+  #surprise.show { display: block; animation: pop .8s ease both; }
+  @keyframes pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+  .year { font-size: clamp(64px, 18vw, 100px); font-weight: 900; color: #ffe7a3;
+    text-shadow: 0 0 12px #ffb6d5, 0 0 35px #ff6da9; margin: 8px 0; }
+  .wish { font-size: 19px; line-height: 1.6; color: #fff4fb; }
+  .heart { font-size: 28px; animation: beat 1s infinite; display: inline-block; }
+  @keyframes beat { 50% { transform: scale(1.25); } }
+  .spark {
+    position: fixed; z-index: 1; width: 6px; height: 6px; border-radius: 50%;
+    left: var(--x); top: var(--y); background: var(--c);
+    box-shadow: 0 0 12px 3px var(--c); animation: burst 1.5s ease-out forwards;
+  }
+  @keyframes burst {
+    from { transform: translate(0,0) scale(1); opacity: 1; }
+    to { transform: translate(var(--dx),var(--dy)) scale(.15); opacity: 0; }
+  }
+  .footer { margin-top: 20px; font-size: 12px; color: #c5c0e8; }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="fireworks" id="fireworks"></div>
+<main class="card">
+  <div class="tiny">A LITTLE SURPRISE FOR YOU</div>
+  <section id="intro">
+    <h1>Friends &amp; Family! 💌</h1>
+    <p class="note">Hey! This is Parameswaran ❤️<br>I have a special surprise for you.<br>Tap below and let’s welcome a brand-new year together!</p>
+    <button id="openBtn">✨ TAP FOR YOUR WISH ✨</button>
+  </section>
+  <section id="surprise">
+    <div class="tiny">NEW BEGINNINGS • NEW MEMORIES</div>
+    <div class="year">2027</div>
+    <h1>Happy New Year! 🎆</h1>
+    <p class="wish">May this year bring you endless happiness, good health, success and beautiful memories.<br>Keep smiling and keep shining! <span class="heart">💖</span></p>
+    <div class="footer">So lucky to have you in my life 🫶<br><br><span style="color:#ffb6d9;font-size:17px;font-weight:800;letter-spacing:1px">With Love, Parameswaran ❤️</span><br>With Love &amp; Best Wishes</div>
+  </section>
+</main>
+<script>
+const button = document.getElementById('openBtn');
+const intro = document.getElementById('intro');
+const surprise = document.getElementById('surprise');
+const layer = document.getElementById('fireworks');
+function burst() {
+  const colors = ['#ffe58a','#ff78b7','#8eeaff','#c5a0ff','#ffffff'];
+  const x = 10 + Math.random()*80, y = 12 + Math.random()*65;
+  for (let i=0; i<28; i++) {
+    const a = Math.PI*2*i/28, distance = 45 + Math.random()*90;
+    const dot = document.createElement('i');
+    dot.className = 'spark';
+    dot.style.setProperty('--x', x+'vw'); dot.style.setProperty('--y', y+'vh');
+    dot.style.setProperty('--dx', Math.cos(a)*distance+'px');
+    dot.style.setProperty('--dy', Math.sin(a)*distance+'px');
+    dot.style.setProperty('--c', colors[Math.floor(Math.random()*colors.length)]);
+    layer.appendChild(dot); setTimeout(()=>dot.remove(),1600);
+  }
+}
+button.addEventListener('click', () => {
+  intro.style.display = 'none'; surprise.classList.add('show');
+  for (let i=0; i<5; i++) setTimeout(burst, i*350);
+  setInterval(burst, 1200);
+});
+</script>
+</body>
+</html>
